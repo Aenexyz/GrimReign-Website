@@ -15,4 +15,4 @@ jobs:
       - run: test -d "$ANDROID_HOME/platforms/android-35" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
       - run: android/build.sh
       - uses: actions/upload-artifact@v4
-        with: { name: GrimReign-unsigned, path: android/out/GrimReign-unsigned.apk }
+        with: { name: GrimReign-unsigned, path: "android/out/GrimReign-unsigned.apk\nandroid/out/apksigner.jar" }

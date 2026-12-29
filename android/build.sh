@@ -10,4 +10,5 @@ javac -source 11 -target 11 -classpath "$JAR" -d out/classes $(find src -name '*
 "$BT/d8" --release --min-api 24 --lib "$JAR" --output out $(find out/classes -name '*.class')
 (cd out && zip -q base.apk classes.dex)
 "$BT/zipalign" -f -p 4 out/base.apk out/GrimReign-unsigned.apk
+cp "$BT/lib/apksigner.jar" out/
 ls -l out/*.apk
