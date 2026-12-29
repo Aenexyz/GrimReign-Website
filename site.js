@@ -2,10 +2,10 @@
 const $=i=>document.getElementById(i);
 // ---------- gallery: painted scenes and real screenshots ----------
 const PICS=[
- ['play_knight','The Knight meets the Gravelord, floor 20',1],['art_heroes','Six heroes at the mouth of the dungeon'],['play_sorcerer','The Sorcerer and Rimewing, floor 40',1],['art_rimewing','Rimewing in the Frozen Halls'],
- ['play_ranger','The Ranger under Cinderwing, floor 60',1],['art_village','Hearthstead, the village above'],['play_gravecaller','The Gravecaller in the Blight Garden, floor 70',1],['art_crypt','The dead are patient, loyal and free'],
- ['play_warrior','The Warrior faces Asterion, floor 90',1],['art_arena','A duel in the arena'],['play_assassin','The Assassin and Valroth, floor 100',1],['art_valroth','Valroth, the Digging King'],
- ['game_town','Harl’s smelter in Hearthstead',1],['game_bag','Your gear, colored by rarity',1],['game_skills','One of the skill trees',1]];
+ ['duel_sorcerer_warrior','Sorcerer against Warrior: Fireball',1],['art_heroes','Six heroes at the mouth of the dungeon'],['duel_knight_ranger','Knight against Ranger: Aura Slash',1],['art_rimewing','Rimewing in the Frozen Halls'],
+ ['duel_assassin_gravecaller','Assassin against Gravecaller: Haunting Skulls',1],['art_village','Hearthstead, the village above'],['duel_sorcerer_ranger','Sorcerer against Ranger: Ice Lances',1],['art_arena','A duel in the arena'],
+ ['duel_gravecaller_assassin','Gravecaller against Assassin: Raise Skeleton',1],['art_crypt','The dead are patient, loyal and free'],['duel_knight_warrior','Knight against Warrior, blade to blade',1],['art_valroth','Valroth, the Digging King'],
+ ['game_town','The dungeon entrance in Hearthstead',1],['game_bag','Your gear, colored by rarity',1],['game_skills','One of the skill trees',1]];
 $('strip').innerHTML=PICS.map(([f,t,g],i)=>`<button data-i="${i}" aria-label="Enlarge: ${t}"><img src="img/${f}.webp" width="1600" height="900" alt="" ${i>1?'loading="lazy"':''}><span>${t}<em>${g?'In the game':'Artwork'}</em></span></button>`).join('');
 const S=$('strip'),step=()=>S.children[1].offsetLeft-S.children[0].offsetLeft;
 $('gl').onclick=()=>S.scrollBy({left:-step(),behavior:'smooth'});$('gr').onclick=()=>S.scrollBy({left:step(),behavior:'smooth'});
