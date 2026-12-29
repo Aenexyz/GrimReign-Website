@@ -4,7 +4,7 @@ on:
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,5 +14,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - run: test -d "$ANDROID_HOME/platforms/android-35" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
       - run: android/build.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: GrimReign-unsigned, path: "android/out/GrimReign-unsigned.apk\nandroid/out/apksigner.jar" }
+      - name: Put the unsigned build on the build branch
+        run: |
+          cd android/out && mkdir pub && cp GrimReign-unsigned.apk apksigner.jar pub/ && cd pub
+          git init -q -b build && git add . && git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build of $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build
