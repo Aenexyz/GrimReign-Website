@@ -18,7 +18,7 @@ import android.webkit.WebViewClient;
 
 /** Shows the online game full screen. Links that leave the game open in the browser. */
 public class MainActivity extends Activity {
-  static final String HOST = "aenexyz.github.io", PATH = "/GrimReign-Shadows-of-Valroth/", GAME = "https://" + HOST + PATH;
+  static final String HOST = "play.grimreign.download", PATH = "/", GAME = "https://" + HOST + PATH;
   static final String OFFLINE = "<meta name=viewport content='width=device-width'><body style='margin:0;height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;background:#0b0807;color:#e6dac4;font:20px serif;text-align:center'>"
       + "<div>GrimReign needs the internet.<br>Check your connection, then try again.</div><a href='" + GAME + "' style='color:#ecc65c;padding:12px 28px;border:1px solid #6b5543'>Try again</a>";
   WebView web;
