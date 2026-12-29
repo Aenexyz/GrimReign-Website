@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">GrimReign</string>
+  <color name="bg">#0b0807</color>
+  <style name="Game" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+</resources>
